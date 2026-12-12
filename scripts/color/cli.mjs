@@ -9,7 +9,7 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const dark = read(new URL('../../styles/shady-tarek/dark.json', import.meta.url))
 const write = (file, value) => writeFileSync(file, JSON.stringify(value, null, 2) + '\n', { flag: 'wx' })
 const library = join(process.env.EDITING_PRESETS_HOME, 'colors')
-const limits = { brightness: [-.2, .2], warmth: [-.2, .2], tint: [-.2, .2], contrast: [.5, 1.5], saturation: [.5, 1.5] }
+const limits = { brightness: [-.2, .2], warmth: [-.2, .2], tint: [-.2, .2], contrast: [.5, 1.5], saturation: [.5, 1.5], skin: [0, 1] }
 
 function preset(name) {
   if (typeof name !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error('Use a lowercase preset slug')
@@ -55,7 +55,7 @@ function decide(decision, look, stats) {
   }
   if (action === 'keep') return { action, reason, strength: 0, settings: {}, filter: 'null' }
   if (!Number.isFinite(strength) || strength <= 0 || strength > 1) throw new Error('Set strength in (0,1]')
-  const target = action === 'dark' ? { reference: dark.reference } : action === 'custom' ? look : {}
+  const target = action === 'dark' ? { reference: dark.reference, ...dark.look } : action === 'custom' ? look : {}
   const settings = validate({ ...target, ...decision.look })
   if (action === 'custom' && !Object.keys(settings).length) throw new Error('Specify a custom look or reference')
   return { action, reason, strength, settings, filter: grade(stats, settings, strength) }

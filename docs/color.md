@@ -9,10 +9,24 @@ iterate with fresh review folders and small changes to contrast, white balance a
 Protect eyes, under-cap detail and dark fabric, and reject any pass that turns neutral walls or
 equipment orange. Record the final pass and obtain explicit approval before applying or exporting.
 
-Gym and fitness footage: a low-key match must not leave skin gray or desaturated. Keep skin and
-muscle tones visibly warm and saturated (boost reds/yellows more than global saturation, add mild
-local contrast) while walls, black clothing and LEDs stay controlled. Check arms and faces
-specifically before approval.
+Skin in low-key gym footage: a dark match must not leave skin and muscles gray. The `dark` action
+now includes the approved skin boost (`skin: 1`: extra red/yellow saturation plus mild local
+contrast, on top of slightly higher global saturation, contrast and warmth) while walls, black
+clothing and LEDs stay controlled. Check faces and arms before approval.
+
+Every location keeps its own light. Decide per scene from what you see, never from the place name:
+
+| Setting | Default decision |
+| --- | --- |
+| Gym, low-key or strip lights | `dark` (skin boost included). Lower `strength` if already graded. |
+| Gym, bright or daylight | `keep` or `correct`. Don't force the Dark look onto a bright room. |
+| Car | `keep` or a light `correct`. Window daylight is fine; don't darken or skin-boost the cabin. |
+| Home or bedroom | `keep` or `correct` for mixed light. No Dark look; a home must still look like a home. |
+| Outdoors, restaurant, food | `keep` or `correct`. Preserve natural ambience and food colors. |
+
+To add only the skin boost outside the gym, use `correct` with `"look": {"skin": 0.3-0.5}` and
+inspect it. To remove it from a `dark` scene, set `"look": {"skin": 0}`. Re-decide from scratch at
+every location change; never carry a gym grade across a cut.
 
 The operator is the visual judge. Work from the workflow root with `bash setup.sh` on macOS or
 `setup.cmd` on Windows. Use unique local project subdirectories. Never overwrite an original.
@@ -67,7 +81,7 @@ When a sequence moves to a bright dining area after the gym, reassess from scrat
 change in ambience and believable food colors rather than carrying a gym correction across the cut.
 
 An optional decision `look` can adjust `brightness`, `warmth`, `tint` (−0.2…0.2), `contrast` and
-`saturation` (0.5…1.5). For `custom`, a top-level `reference` image/video with optional `referenceTime`
+`saturation` (0.5…1.5), and `skin` (0…1, red/yellow skin and muscle boost). For `custom`, a top-level `reference` image/video with optional `referenceTime`
 in seconds, external `preset` slug or `look` supplies the direction. Translate prose into settings
 yourself. Use `bash setup.sh --run color save recipe.json <slug>` only on request to save a custom
 direction externally. Do not save scene corrections or media. Paths resolve from the working directory.

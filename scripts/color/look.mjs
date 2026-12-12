@@ -368,6 +368,7 @@ const computeAutoWhiteBalance = (stats, ref) => {
  * @param {number} [look.saturation] Saturation multiplier [0.5, 1.5].
  * @param {number} [look.warmth] Additive warmth shift [-0.2, 0.2] (+ warm, - cool).
  * @param {number} [look.tint] Additive tint shift [-0.2, 0.2] (+ magenta, - green).
+ * @param {number} [look.skin] Skin/muscle tone boost [0, 1]: extra red/yellow saturation and mild local contrast.
  * @param {ReturnType<typeof measure>} [look.reference] Optional target measure() stats.
  * @returns {string} Comma-separated FFmpeg filter chain.
  */
@@ -378,6 +379,7 @@ export function grade(stats, look, strength = 1) {
   const lookSaturation = clamp(finiteOr(opts.saturation, 1), 0.5, 1.5)
   const lookWarmth = clamp(finiteOr(opts.warmth, 0), -0.2, 0.2)
   const lookTint = clamp(finiteOr(opts.tint, 0), -0.2, 0.2)
+  const lookSkin = clamp(finiteOr(opts.skin, 0), 0, 1)
   const ref = isValidStats(opts.reference) ? opts.reference : null
 
   let autoGamma = 1
@@ -399,7 +401,7 @@ export function grade(stats, look, strength = 1) {
   const brightness = strength * clamp(autoBrightness + 0.75 * lookBrightness, -0.22, 0.22)
   const gamma = blend(clamp(autoGamma * Math.pow(2, 0.45 * lookBrightness), 0.65, 1.55))
   const contrast = blend(clamp(autoContrast * lookContrast, 0.5, 1.6))
-  const saturation = blend(clamp(autoSaturation * lookSaturation, 0.45, 1.65))
+  const saturation = blend(clamp(autoSaturation * lookSaturation, 0.45, 1.9))
 
   const warmGain = Math.exp(lookWarmth)
   const coolGain = Math.exp(-lookWarmth)
@@ -435,6 +437,13 @@ export function grade(stats, look, strength = 1) {
     filters.push(`eq=${eqArgs.join(':')}`)
   } else if (filters.length === 0) {
     filters.push('eq=brightness=0:contrast=1:saturation=1')
+  }
+
+  // Low-key grades read skin as gray; lift reds/yellows only, so walls and LEDs stay controlled.
+  const skin = lookSkin * strength
+  if (skin >= 0.01) {
+    filters.push(`huesaturation=saturation=${fmt(0.45 * skin)}:intensity=${fmt(0.1 * skin)}:colors=r+y:strength=2`)
+    filters.push(`unsharp=13:13:${fmt(0.35 * skin)}:5:5:0`)
   }
 
   return filters.join(',')
