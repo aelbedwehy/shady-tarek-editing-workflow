@@ -1,0 +1,3 @@
+# Editing Workflow
+
+@AGENTS.md

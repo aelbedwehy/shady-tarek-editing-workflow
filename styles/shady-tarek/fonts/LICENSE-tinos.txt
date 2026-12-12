@@ -1,0 +1,6 @@
+Tinos — license per google/fonts ofl/tinos/METADATA.pb:
+license: "OFL"
+  copyright: "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+  copyright: "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+
+Full SIL Open Font License 1.1 text: see OFL-anton.txt (same licence).

@@ -1,0 +1,26 @@
+<!-- Shady Tarek preset. Hush: up to 3 words stack top-centre, each when it is said; later they ghost to 25 % (e.g. before a dot ring). Delete unused slots.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    .__ID__-w { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; font: 700 min(7cqh, 6cqw) "Aref Ruqaa", serif; color: #fff; opacity: 0; text-shadow: 0 0 0.3em rgba(0,0,0,0.5); }
+    #__ID__-w1 { top: 15cqh; } #__ID__-w2 { top: 22cqh; } #__ID__-w3 { top: 29cqh; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-w1" class="__ID__-w">فلوس</div>
+    <div id="__ID__-w2" class="__ID__-w">عربيات</div>
+    <div id="__ID__-w3" class="__ID__-w">بيوت</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // edit: each word's time = when it is said (seconds from the preset start)
+    tl.fromTo("#__ID__-w1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.0);
+    tl.fromTo("#__ID__-w2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.0);
+    tl.fromTo("#__ID__-w3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 2.0);
+    // edit: ghost time (or delete the line to keep them bright)
+    tl.to(".__ID__-w", { opacity: 0.25, duration: 0.4, ease: "power1.inOut" }, 3.2);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,15 @@
+{
+  "name": "shady-tarek-editing-workflow",
+  "version": "1.1.0",
+  "description": "Shady Tarek video editing workflow for HyperFrames with creator modules, themes and editable previews.",
+  "author": {
+    "name": "Abdullah Elbedwehy"
+  },
+  "repository": "https://github.com/aelbedwehy/shady-tarek-editing-workflow",
+  "keywords": [
+    "video-editing",
+    "hyperframes",
+    "creator-modules",
+    "captions"
+  ]
+}

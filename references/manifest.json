@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "hyperframes-registry",
+      "kind": "official-editable-library",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "catalog": "https://hyperframes.heygen.com/catalog",
+      "license": "Apache-2.0 for the HyperFrames repository",
+      "use": "Search and install editable HyperFrames blocks and components before hand-building motion."
+    },
+    {
+      "id": "lucide",
+      "kind": "icons",
+      "url": "https://lucide.dev/",
+      "license": "ISC, with MIT-licensed Feather-derived icons",
+      "use": "Interface, navigation and utility icons. Use the SVG source in project assets."
+    },
+    {
+      "id": "mixkit",
+      "kind": "stock-media-and-sound",
+      "url": "https://mixkit.co/",
+      "license": "Mixkit Free License or the item's listed license",
+      "use": "Reference music, sound effects and stock clips. Check the item license before delivery."
+    }
+  ],
+  "recommended_hyperframes_items": [
+    "cinematic-zoom",
+    "beat-freeze-cut",
+    "lt-clean-bar",
+    "camcorder-hud",
+    "caption-editorial-emphasis",
+    "before-after-wipe",
+    "canopy-part-title",
+    "camera-shake",
+    "grain-overlay"
+  ],
+  "icons": {
+    "files": [
+      "timer",
+      "dumbbell",
+      "utensils",
+      "target",
+      "zap",
+      "circle-check",
+      "circle-x",
+      "arrow-right",
+      "chart-no-axes-column-increasing",
+      "headphones"
+    ]
+  }
+}

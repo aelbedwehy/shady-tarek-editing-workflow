@@ -1,0 +1,18 @@
+<!-- Shady Tarek preset. Coach: one big red number (99%, 3x, 40%) above the caption on the punchline. Only real numbers from the speech.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-n { position: absolute; left: 0; right: 0; top: var(--t2-stat-top, 50cqh); text-align: center; font: 700 10cqw "T2 Serif", serif; color: var(--t2-red); text-shadow: 0 0.04em 0.1em rgba(0,0,0,0.5); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-n">99%</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#__ID__-n", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power3.out" }, 0);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

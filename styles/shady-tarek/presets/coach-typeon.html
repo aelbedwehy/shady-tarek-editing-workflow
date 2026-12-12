@@ -1,0 +1,19 @@
+<!-- Shady Tarek preset. Coach: the English key phrase types itself letter by letter in yellow Impact at the top-left, then the warm flash takes it away.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-p { position: absolute; left: var(--t2-type-x, 10cqw); top: var(--t2-type-y, 15cqh); font: min(11cqh, 9cqw) "T2 Impact", sans-serif; color: var(--t2-yellow); white-space: nowrap; line-height: 1; clip-path: inset(0 100% 0 0); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-p">lack of progression</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // steps(N): N = number of letters, so it types one letter per step
+    tl.fromTo("#__ID__-p", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "steps(19)" }, 0);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

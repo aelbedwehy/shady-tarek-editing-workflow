@@ -1,0 +1,20 @@
+<!-- Shady Tarek preset. Coach: an English technical term, big Impact italic white with a glow, pops in on the word and cuts out. Over the chest, above the caption.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-t { position: absolute; left: 0; right: 0; top: var(--t2-term-top, 43cqh); text-align: center; }
+    #__ID__-t span { display: inline-block; font: 9cqw "T2 Impact", sans-serif; font-style: italic; color: #fff; letter-spacing: 0.01em;
+      text-shadow: 0 0 0.25em rgba(255,255,255,0.55), 0 0.06em 0.12em rgba(0,0,0,0.6); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-t"><span>Wrist Flexion</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#__ID__-t span", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, 0);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

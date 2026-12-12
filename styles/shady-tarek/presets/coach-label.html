@@ -1,0 +1,22 @@
+<!-- Shady Tarek preset. Coach: a small anatomy/term tag with a thin leader line pointing at a body part.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-arm { position: absolute; left: var(--t2-label-x, 40cqw); top: var(--t2-label-y, 47cqh); width: 9cqw; height: 0.25cqh; transform-origin: 0 50%; transform: rotate(-28deg); }
+    #__ID__-line { width: 100%; height: 100%; background: #fff; transform-origin: 0 50%; }
+    #__ID__-tag { position: absolute; left: calc(var(--t2-label-x, 40cqw) + 7.5cqw); top: calc(var(--t2-label-y, 47cqh) - 4.4cqh); font: 3.4cqw "T2 Impact", sans-serif; font-style: italic; color: #fff; text-shadow: 0 0.06em 0.12em rgba(0,0,0,0.7); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-arm"><div id="__ID__-line"></div></div>
+    <div id="__ID__-tag">Forearm Flexor</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#__ID__-line", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, 0);
+    tl.fromTo("#__ID__-tag", { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, 0.12);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

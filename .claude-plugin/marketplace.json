@@ -1,0 +1,16 @@
+{
+  "name": "shady-tarek-editing-workflow",
+  "owner": {
+    "name": "Abdullah Elbedwehy"
+  },
+  "plugins": [
+    {
+      "name": "shady-tarek-editing-workflow",
+      "source": "./",
+      "description": "Shady Tarek HyperFrames editing workflow."
+    }
+  ],
+  "metadata": {
+    "description": "Install the Shady Tarek Editing Workflow skills in Claude Code."
+  }
+}

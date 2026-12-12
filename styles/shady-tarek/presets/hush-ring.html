@@ -1,0 +1,33 @@
+<!-- Shady Tarek preset. Hush: 7 dots on a circle around one key phrase; dots appear hollow one by one, then fill white one by one; everything fades at the end. The phrase is the idea the clip lands on.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    .__ID__-r { position: absolute; width: 2.6cqh; height: 2.6cqh; border-radius: 50%; border: 0.25cqh solid rgba(255,255,255,0.85); box-sizing: border-box; opacity: 0; }
+    .__ID__-r.fill { background: #fff; box-shadow: 0 0 1cqh rgba(255,255,255,0.7); }
+    #__ID__-key { position: absolute; left: 0; right: 0; top: 29cqh; text-align: center; direction: rtl; font: 700 min(7.5cqh, 6.5cqw) "Aref Ruqaa", serif; color: #fff; opacity: 0; text-shadow: 0 0 0.3em rgba(0,0,0,0.5); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <i class="__ID__-r" style="left:calc(50cqw + -1.30cqh);top:21.20cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + 6.91cqh);top:25.15cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + 8.94cqh);top:34.04cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + 3.26cqh);top:41.16cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + -5.86cqh);top:41.16cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + -11.54cqh);top:34.04cqh"></i>
+    <i class="__ID__-r" style="left:calc(50cqw + -9.51cqh);top:25.15cqh"></i>
+    <div id="__ID__-key">خصص وقت</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // ring: radius 10.5 % of H around (50 % W, 33 % H); edit top: values to move it
+    for (let i = 0; i < 7; i++) tl.fromTo(`.__ID__-r:nth-child(${i + 1})`, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.1 + i * 0.12);
+    tl.fromTo("#__ID__-key", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+    // edit: fill time (on the phrase's key word)
+    for (let i = 0; i < 7; i++) tl.set(`.__ID__-r:nth-child(${i + 1})`, { className: "__ID__-r fill" }, 1.6 + i * 0.1);
+    // edit: fade-out time (≈ 0.4 s before the preset ends)
+    tl.to(["#__ID__-key", ".__ID__-r"], { opacity: 0.35, duration: 0.4 }, 4.6);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

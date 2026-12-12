@@ -1,0 +1,27 @@
+<!-- Shady Tarek preset. Coach: the recap list. Up to 3 lines build up one by one at chest height, yellow square bullets, white AP Arabic bold. Delete unused lines.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-list { position: absolute; left: 14cqw; right: 14cqw; top: var(--t2-list-top, 58cqh); direction: rtl; }
+    .__ID__-li { display: flex; align-items: center; gap: 2cqw; font: 700 4.2cqw "AP Arabic", sans-serif; -webkit-text-stroke: 0.03em #fff; color: #fff; margin-bottom: 1.2cqh; opacity: 0; white-space: nowrap; text-shadow: 0 0.05em 0.14em rgba(0,0,0,0.55); }
+    .__ID__-li i { width: 1.6cqw; height: 1.6cqw; background: var(--t2-bullet); flex: none; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-list">
+      <div id="__ID__-l1" class="__ID__-li"><i></i>تلعبهم مرتين في الأسبوع</div>
+      <div id="__ID__-l2" class="__ID__-li"><i></i>كل تمرين من مجموعتين لتلاتة</div>
+      <div id="__ID__-l3" class="__ID__-li"><i></i>أولوية في التمرين</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // edit: each line's time = when it is said
+    tl.fromTo("#__ID__-l1", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, 0.0);
+    tl.fromTo("#__ID__-l2", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, 1.8);
+    tl.fromTo("#__ID__-l3", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, 4.0);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

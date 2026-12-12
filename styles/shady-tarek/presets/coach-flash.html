@@ -1,0 +1,19 @@
+<!-- Shady Tarek preset. Coach: warm orange flash (light-leak) used as the transition at a cut or to clear the screen. 0.4 s.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-f { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, #FFE2B8 0%, var(--t2-flash) 45%, #E8562A 100%); mix-blend-mode: screen; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-f"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#__ID__-f", { opacity: 0 }, { opacity: 0.9, duration: 0.12, ease: "power2.out" }, 0);
+    tl.to("#__ID__-f", { opacity: 0, duration: 0.28, ease: "power2.in" }, 0.12);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

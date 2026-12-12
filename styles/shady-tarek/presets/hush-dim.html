@@ -1,0 +1,18 @@
+<!-- Shady Tarek preset. Hush: the frame drops to ~35 % brightness (hard cut in, hard cut out). Put it UNDER captions and other presets (z-index).
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-veil { position: absolute; inset: 0; background: #000; opacity: 0.65; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-veil"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#__ID__-veil", { opacity: 0.65 }, 0);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

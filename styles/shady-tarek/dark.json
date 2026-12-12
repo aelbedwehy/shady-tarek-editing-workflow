@@ -1,0 +1,11 @@
+{
+  "name": "Shady Tarek Dark",
+  "source": "User-supplied gym still, measured as a 96x96 RGB thumbnail. Not a LUT.",
+  "reference": {
+    "pixels": 9216,
+    "luma": {"mean":0.1698,"std":0.1574,"p05":0.0353,"p50":0.098,"p95":0.498,"clipLow":0.0007,"clipHigh":0},
+    "rgb": {"r":0.184,"g":0.1669,"b":0.1575},
+    "wb": {"r":0.2072,"g":0.194,"b":0.1859,"confidence":0.5393},
+    "sat": {"mean":0.235,"p90":0.4941}
+  }
+}

@@ -1,0 +1,24 @@
+<!-- Shady Tarek preset. Hush: the closing frame. A thin white rectangle grows out from the speaker to near the edges; the closing word sits in a gap on its top edge.
+     Add with: bash styles/shady-tarek/presets/add.sh <preset> <project> <id> <start> <duration>
+     __ID__ is replaced by add.sh; edit the texts and the times marked "edit". -->
+<template>
+  <link rel="stylesheet" href="assets/shady-tarek.css" />
+  <style>
+    #root { position: absolute; inset: 0; container-type: size; overflow: visible; pointer-events: none; }
+    #__ID__-box { position: absolute; left: 8cqw; top: 9cqh; width: 84cqw; height: 82cqh; border: 0.2cqh solid rgba(255,255,255,0.9); box-sizing: border-box; opacity: 0; }
+    #__ID__-gap { position: absolute; left: 0; right: 0; top: 5.4cqh; text-align: center; opacity: 0; }
+    #__ID__-title { display: inline-block; padding: 0 1.4cqh; background: transparent; direction: rtl; font: 700 min(6.5cqh, 6cqw) "Aref Ruqaa", serif; color: #fff; text-shadow: 0 0 0.25em rgba(0,0,0,0.85), 0 0 0.6em rgba(0,0,0,0.6); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="__W__" data-height="__H__" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="__ID__-box"></div>
+    <div id="__ID__-gap"><span id="__ID__-title">يحتوينا</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // box: grows from around the speaker (40 % × 53 % of its final size) to 84 % × 90 % of the frame, in 3 s like the reference
+    tl.fromTo("#__ID__-box", { scaleX: 0.4, scaleY: 0.53, opacity: 1 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 3.0, ease: "power1.inOut" }, 0);
+    // edit: when the closing word is said; the title rides the top edge
+    tl.fromTo("#__ID__-gap", { opacity: 0, y: "1cqh" }, { opacity: 1, y: "0cqh", duration: 0.3 }, 2.2);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>
