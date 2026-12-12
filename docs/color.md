@@ -1,5 +1,19 @@
 # Selective color review
 
+## Reference matching loop
+
+For a supplied gym still, aim for low-key charcoal shadows, warm but believable skin, restrained
+warm practicals and separated black clothing. Treat the still as a relationship target, not as a
+LUT or a command to copy its histogram. Check the beginning, middle and end of each lighting setup;
+iterate with fresh review folders and small changes to contrast, white balance and saturation.
+Protect eyes, under-cap detail and dark fabric, and reject any pass that turns neutral walls or
+equipment orange. Record the final pass and obtain explicit approval before applying or exporting.
+
+Gym and fitness footage: a low-key match must not leave skin gray or desaturated. Keep skin and
+muscle tones visibly warm and saturated (boost reds/yellows more than global saturation, add mild
+local contrast) while walls, black clothing and LEDs stay controlled. Check arms and faces
+specifically before approval.
+
 The operator is the visual judge. Work from the workflow root with `bash setup.sh` on macOS or
 `setup.cmd` on Windows. Use unique local project subdirectories. Never overwrite an original.
 
