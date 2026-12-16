@@ -1,0 +1,32 @@
+{
+  "name": "home-kitchen",
+  "source": "3",
+  "note": "Home kitchen, mixed daylight and warm practicals, glasses (clip 3). Score 8.7.",
+  "curve": [
+    [0, 4],
+    [17, 6],
+    [25, 10],
+    [37, 21],
+    [53, 51],
+    [70, 88],
+    [93, 128],
+    [110, 154],
+    [136, 181],
+    [184, 209],
+    [255, 230]
+  ],
+  "castU": -0.5,
+  "castV": -0.05,
+  "base": 1.8,
+  "warmGain": 2.96,
+  "hueMix": 0.79,
+  "light": 6,
+  "gate": 11,
+  "burgundy": false,
+  "home": true,
+  "hood": false,
+  "denoise": {
+    "chroma": 1.96
+  },
+  "vignette": "PI/7.3"
+}

@@ -26,8 +26,8 @@ explicitly requested creators or additional library entries only.
 
 Run the platform launcher with `--paths`. All `modules/` paths below are relative to its
 external `presets` path, never the workflow. Missing library is normal. Do not fetch one.
-For grading, color references or saving a look, follow [color review](../../docs/color.md)
-before preparing timeline assets. This approval gate overrides any module's automatic LUT rule.
+For grading, color references or saving a look, follow [color review](../../docs/color.md). Shady footage uses [Shady color](../../styles/shady-tarek/COLOR.md) as its base grade.
+Do this before preparing timeline assets. This approval gate overrides any module's automatic LUT rule.
 
 ## Choose a creator and theme
 

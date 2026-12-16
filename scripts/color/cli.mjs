@@ -4,17 +4,22 @@ import { createHash } from 'node:crypto'
 import { detectScenes } from './scenes.mjs'
 import { grade, measure } from './look.mjs'
 import { compare, digest, probe, render, sample, still } from './media.mjs'
+import { chain, cube, validateProfile } from './shady.mjs'
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const dark = read(new URL('../../styles/shady-tarek/dark.json', import.meta.url))
 const write = (file, value) => writeFileSync(file, JSON.stringify(value, null, 2) + '\n', { flag: 'wx' })
 const library = join(process.env.EDITING_PRESETS_HOME, 'colors')
-const limits = { brightness: [-.2, .2], warmth: [-.2, .2], tint: [-.2, .2], contrast: [.5, 1.5], saturation: [.5, 1.5], skin: [0, 1] }
+const limits = { brightness: [-.2, .2], warmth: [-.2, .2], tint: [-.2, .2], contrast: [.5, 1.5], saturation: [.5, 1.5], skin: [0, 1], split: [0, 1] }
 
 function preset(name) {
   if (typeof name !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error('Use a lowercase preset slug')
   return join(library, `${name}.json`)
 }
+
+// A built-in slug (styles/shady-tarek/color/<slug>.json) or a path to a tuned copy.
+const shadyProfile = name => validateProfile(read(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)
+  ? new URL(`../../styles/shady-tarek/color/${name}.json`, import.meta.url) : resolve(name)))
 
 function validate(look) {
   for (const [key, value] of Object.entries(look)) {
@@ -71,9 +76,17 @@ async function preview(recipe, dir, scout) {
     const { duration, fps, transfer } = probe(input)
     if (['smpte2084', 'arib-std-b67'].includes(transfer) && !item.lut) throw new Error('HDR requires an explicit conversion LUT or SDR source')
     const id = `clip-${index + 1}`
-    const lut = item.lut ? `${id}.cube` : undefined
-    if (lut) copyFileSync(resolve(item.lut), join(dir, lut))
-    const base = lut ? `lut3d=file=${lut}` : 'null'
+    if (item.lut && item.shady) throw new Error('Use either a technical lut or a shady profile per source')
+    const lut = item.lut || item.shady ? `${id}.cube` : undefined
+    let base = 'null'
+    if (item.shady) {
+      const profile = shadyProfile(item.shady)
+      writeFileSync(join(dir, lut), cube(profile), { flag: 'wx' })
+      base = chain(profile, lut)
+    } else if (lut) {
+      copyFileSync(resolve(item.lut), join(dir, lut))
+      base = `lut3d=file=${lut}`
+    }
     console.error(`Analyzing ${index + 1}/${recipe.sources.length}: ${input}`)
     const cuts = item.cuts ?? await detectScenes(input, duration, fps)
     if (!Array.isArray(cuts)) throw new Error('Expected an array of cut times')
@@ -105,7 +118,8 @@ async function preview(recipe, dir, scout) {
       console.log(`${scene.image}  ${start.toFixed(3)}–${end.toFixed(3)}s`)
       scenes.push(scene)
     }
-    sources.push(scout ? { input, lut: item.lut && resolve(item.lut), cuts, decisions: scenes } : { input, id, lut, scenes })
+    const shady = item.shady && (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.shady) ? item.shady : resolve(item.shady))
+    sources.push(scout ? { input, lut: item.lut && resolve(item.lut), shady, cuts, decisions: scenes } : { input, id, lut, base, scenes })
   }
   if (scout) {
     write(join(dir, 'plan.json'), { ...recipe, sources })
@@ -120,7 +134,8 @@ async function apply(dir, approval) {
   if (!approval || approval !== await reviewId(dir)) throw new Error('Missing approval or modified review. Preview again.')
   for (const [index, source] of read(join(dir, 'review.json')).sources.entries()) {
     const id = `clip-${index + 1}`
-    const mixers = source.lut ? [`lut3d=file=${id}.cube`] : []
+    const base = source.base ?? (source.lut ? `lut3d=file=${id}.cube` : 'null')
+    const mixers = base === 'null' ? [] : [base]
     const levels = []
     for (const [number, scene] of source.scenes.entries()) {
       if (scene.action === 'keep') continue

@@ -1,0 +1,32 @@
+{
+  "name": "night-backlit",
+  "source": "raw101",
+  "note": "Night, backlit subject, bright wall behind, ProRes source (raw101). Score 8.9.",
+  "curve": [
+    [0, 4],
+    [22, 6],
+    [32, 10],
+    [45, 22],
+    [61, 49],
+    [81, 82],
+    [106, 112],
+    [131, 137],
+    [166, 175],
+    [211, 209],
+    [255, 229]
+  ],
+  "castU": 0.4,
+  "castV": 3.55,
+  "base": 1.36,
+  "warmGain": 2.72,
+  "hueMix": 0.66,
+  "light": 7,
+  "gate": 12,
+  "burgundy": false,
+  "home": false,
+  "hood": false,
+  "denoise": {
+    "chroma": 1.18
+  },
+  "vignette": "PI/8.0"
+}

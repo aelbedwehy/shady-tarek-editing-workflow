@@ -1,0 +1,33 @@
+{
+  "name": "gym-hood",
+  "source": "backup2",
+  "note": "Low-key gym, strip lights, dark hoodie over the face (Backup 2). Score 8.5.",
+  "curve": [
+    [0, 4],
+    [19, 6],
+    [25, 8],
+    [35, 21],
+    [47, 36],
+    [63, 54],
+    [97, 102],
+    [117, 130],
+    [162, 180],
+    [218, 221],
+    [255, 233]
+  ],
+  "castU": 1,
+  "castV": 0.45,
+  "base": 1.6,
+  "warmGain": 2.77,
+  "hueMix": 0.57,
+  "light": 4,
+  "gate": 10,
+  "burgundy": false,
+  "home": false,
+  "hood": true,
+  "denoise": {
+    "chroma": 1.94,
+    "luma": 0.44
+  },
+  "vignette": null
+}

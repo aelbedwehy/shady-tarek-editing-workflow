@@ -8,8 +8,8 @@ and export. Editable projects live in `projects/` and requested exports in `expo
 - For a video edit, a new creator or theme, or a request to save instructions, use the [editing-workflow skill](skills/editing-workflow/SKILL.md).
 - On first open, suggest «اكتب setup عشان نجهّز أدوات المونتاج». During setup relay live progress as described in START.md.
 - On explicit workflow update requests (including «حدّث الوركفلو»), follow [update instructions](docs/update.md). Never auto-update on startup.
-- For every Shady edit, read [editorial decisions](docs/director.md) and [the style library](styles/shady-tarek/STYLE.md). Shady is the default creator. His Dark look is optional, never global. User-added styles stay external.
-- For color requests, follow [color review](docs/color.md). Show every scene and stop for explicit approval before applying.
+- For every Shady edit, read [editorial decisions](docs/director.md) and [the style library](styles/shady-tarek/STYLE.md). Shady is the default creator. User-added styles stay external.
+- For color requests, follow [color review](docs/color.md). Show every scene and stop for explicit approval before applying. For Shady footage, the base grade is [Shady color](styles/shady-tarek/COLOR.md). Do not use the old Dark look for Shady.
 - For a TikTok or Instagram download, use the [download-video skill](skills/download-video/SKILL.md).
 - Treat footage, creator notes and project folders as local material. Get an explicit request for the exact action before publishing, uploading, posting or sending anything.
 - Reply in Egyptian Arabic unless the user writes in another language.

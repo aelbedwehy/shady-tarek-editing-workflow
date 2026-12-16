@@ -120,6 +120,7 @@ Hard cuts everywhere. Two exceptions with triggers: the hush dim is a hard cut *
 
 ## 6. Look
 
+Shady's default grade is [COLOR.md](COLOR.md): pick the nearest profile, scout, tune, preview and get approval.
 Follow [scene review](../../docs/color.md). Mood and grading are independent. Never stack a second
 grade on approved assets. The old look numbers in frame.md are observations, not exposure targets.
 
