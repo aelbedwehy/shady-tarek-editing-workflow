@@ -358,9 +358,27 @@ const computeAutoWhiteBalance = (stats, ref) => {
   return [clamp(gr, 0.88, 1.12), clamp(gg, 0.88, 1.12), clamp(gb, 0.88, 1.12)]
 }
 
+// Map source luma percentiles onto the reference with a spline: a real toe/shoulder, unlike eq's
+// fixed-pivot contrast, which muddies flat (log-like) footage. Mids move only 70% of the way so the
+// subject keeps its exposure when the reference is a darker shot.
+const computeToneCurve = (stats, ref, strength) => {
+  const s05 = clamp(finiteOr(stats.luma.p05, 0), 0, 1)
+  const s50 = clamp(finiteOr(stats.luma.p50, 0.5), 0, 1)
+  const s95 = clamp(finiteOr(stats.luma.p95, 1), 0, 1)
+  if (s95 - s05 < 0.05 || s50 <= s05 || s95 <= s50 || s95 > 0.97) return null
+
+  const toward = (src, dst, k) => src + (dst - src) * k * strength
+  const t05 = clamp(toward(s05, finiteOr(ref.luma.p05, s05), 1), 0, s05 + 0.02)
+  const t50 = Math.max(t05 + 0.03, toward(s50, finiteOr(ref.luma.p50, s50), 0.7))
+  const t95 = clamp(toward(s95, finiteOr(ref.luma.p95, s95), 1), t50 + 0.08, 0.95)
+  const xs = s95 + (1 - s95) * 0.5
+  const ys = toward(xs, t95 + (1 - t95) * 0.6, 1)
+  const points = [[0, 0], [s05 * 0.5, t05 * 0.3], [s05, t05], [s50, t50], [s95, t95], [xs, Math.max(ys, t95 + 0.02)], [1, toward(1, 0.98, 1)]]
+  return { points, slope: (t95 - t05) / (s95 - s05), midRatio: s50 / Math.max(t50, 0.02) }
+}
+
 /**
- * Generate an FFmpeg filter chain string using only timeline-enabled filters
- * (`colorchannelmixer`, `eq`) with no internal commas.
+ * Generate an FFmpeg filter chain string using only timeline-enabled filters with no internal commas.
  * @param {ReturnType<typeof measure>} stats Scene statistics from measure(rgb).
  * @param {object} [look] Optional creative look overrides.
  * @param {number} [look.brightness] Additive exposure shift [-0.2, 0.2].
@@ -369,6 +387,7 @@ const computeAutoWhiteBalance = (stats, ref) => {
  * @param {number} [look.warmth] Additive warmth shift [-0.2, 0.2] (+ warm, - cool).
  * @param {number} [look.tint] Additive tint shift [-0.2, 0.2] (+ magenta, - green).
  * @param {number} [look.skin] Skin/muscle tone boost [0, 1]: extra red/yellow saturation and mild local contrast.
+ * @param {number} [look.split] Split tone [0, 1]: cool shadows, slightly warm mids.
  * @param {ReturnType<typeof measure>} [look.reference] Optional target measure() stats.
  * @returns {string} Comma-separated FFmpeg filter chain.
  */
@@ -380,6 +399,7 @@ export function grade(stats, look, strength = 1) {
   const lookWarmth = clamp(finiteOr(opts.warmth, 0), -0.2, 0.2)
   const lookTint = clamp(finiteOr(opts.tint, 0), -0.2, 0.2)
   const lookSkin = clamp(finiteOr(opts.skin, 0), 0, 1)
+  const lookSplit = clamp(finiteOr(opts.split, 0), 0, 1)
   const ref = isValidStats(opts.reference) ? opts.reference : null
 
   let autoGamma = 1
@@ -387,14 +407,26 @@ export function grade(stats, look, strength = 1) {
   let autoContrast = 1
   let autoSaturation = 1
   let wbGains = [1, 1, 1]
+  let curve = null
 
   if (isValidStats(stats)) {
-    autoContrast = computeAutoContrast(stats, ref)
-    const exp = computeAutoExposure(stats, ref, autoContrast)
-    autoGamma = exp.gamma
-    autoBrightness = exp.brightness
-    autoSaturation = computeAutoSaturation(stats, ref)
-    wbGains = computeAutoWhiteBalance(stats, ref)
+    curve = ref ? computeToneCurve(stats, ref, strength) : null
+    if (curve) {
+      // The curve already scales chroma by roughly slope * (source mid / target mid).
+      const srcSat = Math.max(finiteOr(stats.sat.mean, 0), 0.02)
+      const refSat = clamp(finiteOr(ref.sat.mean, srcSat), 0, 1)
+      const expected = srcSat * clamp(curve.slope * curve.midRatio, 1, 4)
+      autoSaturation = srcSat < 0.025 ? 1 : 1 + (clamp(0.9 * refSat / expected, 0.8, 1.7) - 1) / Math.max(strength, 0.01)
+      // A reference's warmth comes from its own lights and skin; only neutralize the source cast here.
+      wbGains = computeAutoWhiteBalance(stats, null)
+    } else {
+      autoContrast = computeAutoContrast(stats, ref)
+      const exp = computeAutoExposure(stats, ref, autoContrast)
+      autoGamma = exp.gamma
+      autoBrightness = exp.brightness
+      autoSaturation = computeAutoSaturation(stats, ref)
+      wbGains = computeAutoWhiteBalance(stats, ref)
+    }
   }
 
   const blend = value => 1 + (value - 1) * strength
@@ -426,6 +458,7 @@ export function grade(stats, look, strength = 1) {
   if (Math.max(Math.abs(rr - 1), Math.abs(gg - 1), Math.abs(bb - 1)) >= 0.005) {
     filters.push(`colorchannelmixer=rr=${fmt(rr)}:gg=${fmt(gg)}:bb=${fmt(bb)}`)
   }
+  if (curve) filters.push(`curves=master=${curve.points.map(([x, y]) => `${fmt(x)}/${fmt(y)}`).join(' ')}`)
 
   const eqArgs = []
   if (Math.abs(brightness) >= 0.002) eqArgs.push(`brightness=${fmt(brightness)}`)
@@ -439,10 +472,15 @@ export function grade(stats, look, strength = 1) {
     filters.push('eq=brightness=0:contrast=1:saturation=1')
   }
 
+  const split = lookSplit * strength
+  if (split >= 0.01) {
+    filters.push(`colorbalance=rs=${fmt(-0.02 * split)}:bs=${fmt(0.03 * split)}:rm=${fmt(0.01 * split)}:bm=${fmt(-0.01 * split)}:rh=${fmt(-0.02 * split)}:bh=${fmt(0.025 * split)}`)
+  }
+
   // Low-key grades read skin as gray; lift reds/yellows only, so walls and LEDs stay controlled.
   const skin = lookSkin * strength
   if (skin >= 0.01) {
-    filters.push(`huesaturation=saturation=${fmt(0.45 * skin)}:intensity=${fmt(0.1 * skin)}:colors=r+y:strength=2`)
+    filters.push(`huesaturation=saturation=${fmt(0.35 * skin)}:intensity=${fmt(0.02 * skin)}:colors=r+y:strength=2`)
     filters.push(`unsharp=13:13:${fmt(0.35 * skin)}:5:5:0`)
   }
 

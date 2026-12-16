@@ -1,0 +1,30 @@
+{
+  "name": "gym-wide",
+  "source": "1",
+  "note": "Gym, mixed strip and window light, wide/medium shot (clip 1). Score 9.0.",
+  "curve": [
+    [0, 4],
+    [28, 6],
+    [41, 10],
+    [60, 18],
+    [83, 36],
+    [109, 67],
+    [131, 103],
+    [154, 144],
+    [185, 181],
+    [222, 212],
+    [255, 228]
+  ],
+  "castU": -0.6,
+  "castV": 2.1,
+  "base": 1.47,
+  "warmGain": 2.61,
+  "hueMix": 0.62,
+  "light": 5,
+  "gate": 12,
+  "burgundy": true,
+  "home": false,
+  "hood": false,
+  "denoise": {},
+  "vignette": null
+}

@@ -1,0 +1,32 @@
+{
+  "name": "home-kitchen-2",
+  "source": "4",
+  "note": "Home kitchen, off-white clothing, movement (clip 4). Score 8.6.",
+  "curve": [
+    [0, 4],
+    [16, 6],
+    [23, 10],
+    [37, 20],
+    [54, 44],
+    [73, 83],
+    [94, 126],
+    [112, 157],
+    [136, 183],
+    [184, 208],
+    [255, 230]
+  ],
+  "castU": -0.5,
+  "castV": -0.05,
+  "base": 1.8,
+  "warmGain": 3.06,
+  "hueMix": 0.79,
+  "light": 6,
+  "gate": 11,
+  "burgundy": false,
+  "home": true,
+  "hood": false,
+  "denoise": {
+    "chroma": 1.96
+  },
+  "vignette": "PI/7.3"
+}

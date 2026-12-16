@@ -1,0 +1,30 @@
+{
+  "name": "gym-close",
+  "source": "2",
+  "note": "Gym close-up, warm skin, maroon shirt, neutral walls (clip 2). Best score 9.1.",
+  "curve": [
+    [0, 4],
+    [35, 6],
+    [51, 10],
+    [72, 19],
+    [96, 39],
+    [118, 72],
+    [151, 126],
+    [178, 168],
+    [200, 194],
+    [233, 217],
+    [255, 227]
+  ],
+  "castU": 1.65,
+  "castV": 4.55,
+  "base": 1.6,
+  "warmGain": 2.22,
+  "hueMix": 0.81,
+  "light": 4,
+  "gate": 13,
+  "burgundy": true,
+  "home": false,
+  "hood": false,
+  "denoise": {},
+  "vignette": null
+}

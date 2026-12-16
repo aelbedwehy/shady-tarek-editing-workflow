@@ -8,8 +8,9 @@ dest="$stage/shady-tarek-editing-workflow"
 files=(
   AGENTS.md CLAUDE.md README.md START.md CONTRIBUTING.md LICENSE .gitignore
   setup.sh setup.cmd setup.ps1 scripts/{setup,progress,update,upgrade-folder}.mjs
-  scripts/color/{cli,media,look,scenes}.mjs docs/{color,update}.md
-  docs/director.md styles/shady-tarek/{STYLE.md,frame.md,dark.json,shady-tarek.css}
+  scripts/color/{cli,media,look,scenes,shady}.mjs docs/{color,update}.md
+  docs/director.md styles/shady-tarek/{STYLE.md,COLOR.md,frame.md,dark.json,shady-tarek.css}
+  styles/shady-tarek/color/{gym-close,gym-wide,gym-hood,home-kitchen,home-kitchen-2,night-backlit}.json
   styles/shady-tarek/fonts/{Anton-Regular.ttf,ArefRuqaa-Bold.ttf,Tinos-Bold.ttf,OFL-anton.txt,OFL-arefruqaa.txt,LICENSE-tinos.txt}
   styles/shady-tarek/presets/{add.sh,coach-{bullets,flash,label,pip,stat,term,typeon}.html,hush-{constellation,dim,frame,ring,stack}.html}
   .claude-plugin/{README.md,plugin.json,marketplace.json}
