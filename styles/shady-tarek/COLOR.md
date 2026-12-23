@@ -1,8 +1,8 @@
 # Shady Tarek color: the default grade
 
 This grade is the base for every Shady video. A colorist consult (Astra 6.3) designed it and Abdullah
-approved it on 2026-12-13. The six approved before/after renders are in `exports/color-final-2026-12-13/`.
-The review kit, with the client reference and the rejected passes, is in `exports/astra-review/`.
+approved it on 2026-12-13. The approved renders and review kit stay in the maintainer's local `exports/` folder and are not
+part of this repository.
 The [scene review](../../docs/color.md) still applies: scout every clip, show every scene and stop for explicit approval.
 
 ## The look
